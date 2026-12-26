@@ -12,7 +12,15 @@ EXTENSIONES = {
     ".doc": "Documentos",
     ".xlsx": "Documentos",
     ".pptx": "Documentos",
-    ".exe": "Instaladores"
+    ".exe": "Instaladores",
+    ".msi": "Instaladores",
+    ".zip": "Comprimidos",
+    ".rar": "Comprimidos",
+    ".7z": "Comprimidos",
+    ".txt": "Documentos",
+    ".gif": "Imagenes",
+    ".webp": "Imagenes",
+
 }
 
 def organizar_descargas():
@@ -23,6 +31,12 @@ def organizar_descargas():
             if extension in EXTENSIONES:
                 destino = descargas / EXTENSIONES[extension]
                 destino.mkdir(exist_ok=True)
-                shutil.move(str(archivo), str(destino / archivo.name))
+                final = destino / archivo.name
+                numero = 1
+                while final.exists():  # no sobrescribir archivos con el mismo nombre
+                    final = destino / f"{archivo.stem} ({numero}){archivo.suffix}"
+                    numero += 1
+                shutil.move(str(archivo), str(final))
 
-organizar_descargas()
+if __name__ == "__main__":
+    organizar_descargas()
